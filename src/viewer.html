@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Halation Junction</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#100923;color:#fcf4ec;font-family:Arial,Helvetica,sans-serif;overscroll-behavior:none;user-select:none}
+canvas{display:block;touch-action:none;cursor:grab;width:100vw;height:100dvh}
+canvas:active{cursor:grabbing}
+#hint{position:fixed;bottom:18px;right:20px;color:white;opacity:0;transition:opacity .5s;pointer-events:none;font:bold 11px monospace;letter-spacing:.05em;text-shadow:1px 1px 3px #0d0b28}
+#help{position:fixed;inset:0;background:#09061ca1;display:grid;place-items:center;backdrop-filter:blur(8px)}
+#help[hidden],#touch[hidden]{display:none}
+section{padding:25px 30px 26px;max-width:95vw;width:390px;background:#100b28ed;border-top:3px solid #63f6fa;box-shadow:6px 6px #f92b697a}
+h1{margin:0 0 20px;font-size:30px;letter-spacing:-1px;font-weight:950;font-style:italic}
+dl{display:grid;grid-template-columns:1fr auto;gap:12px;font-size:14px}
+dd{font:bold 13px monospace;color:#8dfff2}
+button{border:none;background:#141029c4;color:#fff;font:bold 14px monospace;padding:10px;cursor:pointer}
+section button{background:#ff4978;display:block;color:#0e0923;width:100%;margin-top:1.5em}
+#touch{position:fixed;right:14px;top:14px;display:flex;gap:5px}
+#stick{position:fixed;border:1.5px solid #fffa;width:92px;height:92px;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);background:#16172b44}
+#stick i{position:absolute;width:36px;height:36px;left:26px;top:26px;border-radius:50%;background:#f0f4ffad}
+</style></head>
+<body><canvas aria-label="Interactive 3D street. Drag to look around. Move with WASD or the arrow keys. H shows controls."></canvas>
+<div id="hint">WASD &nbsp; MOVE &nbsp; / &nbsp; DRAG &nbsp; LOOK &nbsp; / &nbsp; H &nbsp; CONTROLS</div>
+<div id="touch" hidden><button id="reset" aria-label="Return to opening view">↺</button><button id="show" aria-label="Controls">?</button></div>
+<div id="stick" hidden><i></i></div>
+<div id="help" hidden><section>
+<h1>Halation Junction</h1>
+<dl><dt>Walk</dt><dd>W A S D / ↑ ↓ ← →</dd><dt>Look around</dt><dd>DRAG</dd><dt>Turn</dt><dd>J / L</dd><dt>Run</dt><dd>SHIFT</dd><dt>Jump</dt><dd>SPACE</dd><dt>Fly / walk</dt><dd>F</dd><dt>Rise / descend in flight</dt><dd>E / Q</dd><dt>Change lens</dt><dd>SCROLL</dd><dt>Street views</dt><dd>1 – 9</dd><dt>Opening shot</dt><dd>R</dd><dt>Controls</dt><dd>H</dd></dl>
+<div id="mobileHelp" hidden>Drag on the left to walk and on the right to look around. Tap ↺ to reset.</div>
+<button id="resume">RETURN TO STREET</button></section></div>
+<!-- bundle --></body></html>

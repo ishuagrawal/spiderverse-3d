@@ -4,7 +4,7 @@
 
 **Halation Junction** — an explorable, Spider-Verse-inspired 3D street scene rendered in the browser with Three.js and WebGL 2. **Live: https://beyond-the-spiderverse.vercel.app**
 
-[Open the scene](https://beyond-the-spiderverse.vercel.app) · [Compare frames](https://beyond-the-spiderverse.vercel.app/compare.html)
+[Open the scene](https://beyond-the-spiderverse.vercel.app)
 
 Open **index.html** in a WebGL 2 browser. The entire scene runs from that single file, offline. A landscape window close to 3:2 reproduces the crop of the supplied photo. Wider windows show more of the street. The first step lifts the camera from the pavement.
 
@@ -32,13 +32,13 @@ This is a frozen moment in an outdoor intersection. The people, bike, cars and t
 
 The supplied 679 × 452 frame sets the composition. The adjacent street shots around 2:27 in [Sony’s trailer](https://beyondthespiderverse.movie/video/teaser_trailer.mp4) informed the support structure, cart and bike. The [chase excerpt](https://x.com/cbmshots/status/2129872720481616056) informed the sprint streaks. The [ink sequence](https://x.com/spidermanshots/status/2129854158442238074) informed the broken edges and warmer west tunnel. The [official trailer post](https://x.com/spiderverse/status/2129848522300363182) provided another look at the cyan and magenta rim lighting. Store names, ads, people and the surrounding layout are interpretations.
 
-The supplied image lives in previews/Reference.jpg for the comparison page only. The viewer generates its own geometry, poster art, noise, lights and shadow maps. No trailer images or video are sampled by its shaders. Keep compare.html beside the previews folder to use the comparison.
+The supplied image is not included in this repository. The viewer generates its own geometry, poster art, noise, lights and shadow maps. No trailer images or video are sampled by its shaders.
 
 ## Build and check
 
 Use Node.js and npm. Run `npm ci` and `npm run build` to rebuild the standalone viewer. Three.js is bundled with its license. No server is required.
 
-- `npm test` opens the built HTML in Chrome, checks each viewpoint, tests keyboard, drag, simulated touch and reset, exercises the walk and flight controls, and saves stills and [test results](previews/checks.json). The connectivity check samples a 20 cm grid at standing height. Its area estimate excludes collision volumes. The short frame timing is a smoke test on the recorded GPU.
+- `npm test` opens the built HTML in Chrome, checks each viewpoint, tests keyboard, drag, simulated touch and reset, exercises the walk and flight controls, and saves stills and test results to previews/. Apart from previews/Opening.png, these are ignored by git. The connectivity check samples a 20 cm grid at standing height. Its area estimate excludes collision volumes. The short frame timing is a smoke test on the recorded GPU.
 - `node tools/preview.mjs 1358 904 0 2 6` captures selected zero-based views in .scratch.
 - `node tools/reel.mjs --stills` checks the camera path. `node tools/reel.mjs` writes a silent 20-second H.264 tour to previews/Flight.mp4 using FFmpeg. The video is too large for the repository and is not committed. The tour uses a scripted camera path in the real scene, with fixed rendering times.
 - The browser scripts default to Chrome on macOS. Set the CHROME environment variable to a Chromium executable on other systems.
@@ -58,11 +58,11 @@ The camera starts at (0, 0.09, 0) metres looking along negative Z with a 0.285 r
 | src/render.js | Planar reflection, lighting sprites, atmosphere, rain and bloom |
 | src/ink.glsl, src/road.glsl, src/print.glsl | Surface shading, wet pavement, shadow texture, color separation, ink and speed lines |
 
-When changing a building or prop, keep its collision and contact shadow aligned with its mesh. Rebuild before testing. Check the opening frame in compare.html, then inspect the alternate views for intersections, clipped signs and lighting changes.
+When changing a building or prop, keep its collision and contact shadow aligned with its mesh. Rebuild before testing. Compare the opening frame with the supplied reference, then inspect the alternate views for intersections, clipped signs and lighting changes.
 
 ## Deploy
 
-The site is static. `vercel.json` skips the install and build steps. `.vercelignore` is an allowlist: only `index.html`, `compare.html`, `previews/Opening.png`, `previews/Reference.jpg` and `LICENSE` are uploaded. Sources, tooling, test stills and test results are not uploaded.
+The site is static. `vercel.json` skips the install and build steps. `.vercelignore` is an allowlist: only `index.html`, `previews/Opening.png` and `LICENSE` are uploaded. Sources, tooling, test stills and test results are not uploaded.
 
 ```bash
 npm run build   # refresh index.html after changing src/
@@ -71,4 +71,4 @@ vercel --prod
 
 ## License
 
-The code in this repository is released under the [MIT License](LICENSE). Three.js is bundled under its own MIT license. The reference frame in previews/Reference.jpg and the Spider-Verse characters and imagery it depicts belong to their respective owners and are not covered by this license.
+The code in this repository is released under the [MIT License](LICENSE). Three.js is bundled under its own MIT license. The Spider-Verse characters and imagery belong to their respective owners and are not covered by this license.

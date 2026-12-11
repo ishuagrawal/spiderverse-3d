@@ -23,5 +23,6 @@ Thumbs.db
 .vercel
 .env*
 
-# Generated tour video (~97 MB, too large for GitHub)
-previews/Flight.mp4
+# Generated stills, test results and tour video; only the README banner is kept
+previews/*
+!previews/Opening.png

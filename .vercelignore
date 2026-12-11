@@ -1,10 +1,8 @@
 # Allowlist: upload only what the live site serves.
 /*
 !/index.html
-!/compare.html
 !/LICENSE
 !/vercel.json
 !/previews
 /previews/*
 !/previews/Opening.png
-!/previews/Reference.jpg

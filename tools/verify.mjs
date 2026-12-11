@@ -142,22 +142,6 @@ try {
   await live.screenshot({path:'previews/Walk.png'})
   await inspect(live)
   console.log('Runtime tests',qa.realTime)
-  await live.goto(pathToFileURL(resolve('compare.html')).href)
-  assert.deepEqual(await live.evaluate(()=>[...document.images].map(img=>[img.naturalWidth,img.naturalHeight])),[[679,452],[1358,904]])
-  const position=()=>live.evaluate(()=>document.querySelector('article').style.getPropertyValue('--wipe'))
-  for(const val of [100,0,50]){
-    await live.locator('[data-view="'+val+'"]').click()
-    assert.equal(await position(),val+'%')
-  }
-  const rect=await live.locator('article').boundingBox()
-  await live.mouse.move(rect.x+rect.width/2,rect.y+rect.height/2)
-  await live.mouse.down()
-  await live.mouse.move(rect.x+.72*rect.width,rect.y+rect.height/2,{steps:7})
-  await live.mouse.up()
-  assert(Math.abs(parseFloat(await position())-72)<2)
-  await live.locator('[data-view="50"]').click()
-  await live.screenshot({path:'.scratch/compare.png'})
-  qa.comparison=true
   assert.equal(conflicts.length,0)
   qa.webglError=0;qa.externalRequests=network
   await writeFile('previews/checks.json',JSON.stringify(qa,null,2)+'\n')
